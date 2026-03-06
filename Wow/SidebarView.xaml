@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Wow.SidebarView">
+
+	<Grid BackgroundColor="White" RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+		<!-- Logo -->
+		<Frame Grid.Row="0" BackgroundColor="White" BorderColor="Transparent"
+               Padding="15,20,15,15" HasShadow="False">
+			<HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+				<Frame BackgroundColor="#085E08" CornerRadius="25" WidthRequest="50"
+                       HeightRequest="50" Padding="0" HasShadow="False" BorderColor="Transparent">
+					<Label Text="W" FontSize="24" FontAttributes="Bold" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+				</Frame>
+				<Label Text="WOW" FontSize="20" FontAttributes="Bold"
+                       TextColor="#085E08" VerticalOptions="Center"/>
+			</HorizontalStackLayout>
+		</Frame>
+
+		<!-- Divider -->
+		<BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="#E8E8E8" Margin="15,0"/>
+
+		<!-- User Info -->
+		<Frame Grid.Row="2" BackgroundColor="White" BorderColor="Transparent"
+               Padding="15,12" HasShadow="False">
+			<HorizontalStackLayout Spacing="10">
+				<Frame BackgroundColor="#E8F5E9" CornerRadius="20" WidthRequest="40"
+                       HeightRequest="40" Padding="0" HasShadow="False" BorderColor="Transparent">
+					<Label Text="👤" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center"/>
+				</Frame>
+				<VerticalStackLayout VerticalOptions="Center" Spacing="2">
+					<Label Text="Rjay Salina" FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"/>
+					<Label Text="Cashier" FontSize="11" TextColor="#7F8C8D"/>
+				</VerticalStackLayout>
+			</HorizontalStackLayout>
+		</Frame>
+
+		<!-- Nav Menu -->
+		<ScrollView Grid.Row="3">
+			<VerticalStackLayout Spacing="0" Padding="0,8,0,0">
+
+				<Frame x:Name="HomeTab" BackgroundColor="Transparent" BorderColor="Transparent"
+                       CornerRadius="10" Padding="12,10" Margin="10,2" HasShadow="False">
+					<Frame.GestureRecognizers>
+						<TapGestureRecognizer Tapped="OnHomeClicked"/>
+					</Frame.GestureRecognizers>
+					<HorizontalStackLayout Spacing="10">
+						<Label Text="🏠" FontSize="18" VerticalOptions="Center"/>
+						<Label Text="Home" FontSize="14" TextColor="#2D3E50" VerticalOptions="Center"/>
+					</HorizontalStackLayout>
+				</Frame>
+
+				<Frame x:Name="OrdersTab" BackgroundColor="Transparent" BorderColor="Transparent"
+                       CornerRadius="10" Padding="12,10" Margin="10,2" HasShadow="False">
+					<Frame.GestureRecognizers>
+						<TapGestureRecognizer Tapped="OnOrdersClicked"/>
+					</Frame.GestureRecognizers>
+					<HorizontalStackLayout Spacing="10">
+						<Label Text="📋" FontSize="18" VerticalOptions="Center"/>
+						<Label Text="Orders" FontSize="14" TextColor="#2D3E50" VerticalOptions="Center"/>
+					</HorizontalStackLayout>
+				</Frame>
+
+				<Frame x:Name="PendingTab" BackgroundColor="Transparent" BorderColor="Transparent"
+                       CornerRadius="10" Padding="12,10" Margin="10,2" HasShadow="False">
+					<Frame.GestureRecognizers>
+						<TapGestureRecognizer Tapped="OnPendingClicked"/>
+					</Frame.GestureRecognizers>
+					<HorizontalStackLayout Spacing="10">
+						<Label Text="⏳" FontSize="18" VerticalOptions="Center"/>
+						<Label Text="Pending" FontSize="14" TextColor="#2D3E50" VerticalOptions="Center"/>
+					</HorizontalStackLayout>
+				</Frame>
+
+				<Frame x:Name="HistoryTab" BackgroundColor="Transparent" BorderColor="Transparent"
+                       CornerRadius="10" Padding="12,10" Margin="10,2" HasShadow="False">
+					<Frame.GestureRecognizers>
+						<TapGestureRecognizer Tapped="OnHistoryClicked"/>
+					</Frame.GestureRecognizers>
+					<HorizontalStackLayout Spacing="10">
+						<Label Text="🕐" FontSize="18" VerticalOptions="Center"/>
+						<Label Text="History" FontSize="14" TextColor="#2D3E50" VerticalOptions="Center"/>
+					</HorizontalStackLayout>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<!-- Logout -->
+		<Frame Grid.Row="4" BackgroundColor="Transparent" BorderColor="Transparent"
+               Padding="12,15" HasShadow="False">
+			<Frame.GestureRecognizers>
+				<TapGestureRecognizer Tapped="OnLogoutClicked"/>
+			</Frame.GestureRecognizers>
+			<HorizontalStackLayout Spacing="10">
+				<Label Text="🚪" FontSize="18" VerticalOptions="Center"/>
+				<Label Text="Logout" FontSize="14" TextColor="#E53935" VerticalOptions="Center"/>
+			</HorizontalStackLayout>
+		</Frame>
+
+	</Grid>
+
+</ContentView>

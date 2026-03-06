@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Wow.ReceiptPage"
+             BackgroundColor="#F4F6F8"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="*,Auto">
+
+		<ScrollView Grid.Row="0">
+			<VerticalStackLayout Padding="20,20,20,10" Spacing="0">
+
+				<!-- Receipt Card -->
+				<Frame BackgroundColor="White" CornerRadius="16"
+                       HasShadow="True" Padding="24" BorderColor="Transparent">
+					<VerticalStackLayout Spacing="0">
+
+						<!-- Header -->
+						<Label Text="Julieta Softdrinks"
+                               FontSize="22" FontAttributes="Bold"
+                               TextColor="#1A1A2E"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,4"/>
+						<Label Text="Receipt"
+                               FontSize="13" TextColor="#AAAAAA"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,20"/>
+
+						<!-- Divider -->
+						<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"
+                                 Margin="0,0,0,16"/>
+
+						<!-- Transaction Info -->
+						<Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                              RowSpacing="10" Margin="0,0,0,16">
+
+							<Label Grid.Row="0" Grid.Column="0" Text="Date:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="0" Grid.Column="1" x:Name="DateLabel"
+                                   Text="3/3/2026, 4:01:05 AM"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+							<Label Grid.Row="1" Grid.Column="0" Text="Customer:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="1" Grid.Column="1" x:Name="CustomerLabel"
+                                   Text="Ken Masilungan"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+							<Label Grid.Row="2" Grid.Column="0" Text="Store:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="2" Grid.Column="1" x:Name="StoreLabel"
+                                   Text="Ken Sari-Sari Store"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+							<Label Grid.Row="3" Grid.Column="0" Text="Address:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="3" Grid.Column="1" x:Name="AddressLabel"
+                                   Text="123 Main St, Quezon City"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+							<Label Grid.Row="4" Grid.Column="0" Text="Phone:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="4" Grid.Column="1" x:Name="PhoneLabel"
+                                   Text="09171234567"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+							<Label Grid.Row="5" Grid.Column="0" Text="Cashier:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="5" Grid.Column="1" x:Name="CashierLabel"
+                                   Text="Rjay Salina"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+							<Label Grid.Row="6" Grid.Column="0" Text="Payment:"
+                                   FontSize="13" TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+							<Label Grid.Row="6" Grid.Column="1" x:Name="PaymentLabel"
+                                   Text="Cash"
+                                   FontSize="13" TextColor="#2D3E50"
+                                   HorizontalOptions="End" VerticalOptions="Center"/>
+
+						</Grid>
+
+						<!-- Divider -->
+						<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"
+                                 Margin="0,0,0,16"/>
+
+						<!-- Items Header -->
+						<Label Text="Items" FontSize="15" FontAttributes="Bold"
+                               TextColor="#1A1A2E" Margin="0,0,0,12"/>
+
+						<!-- Items List (filled dynamically from code-behind) -->
+						<VerticalStackLayout x:Name="ItemsContainer" Spacing="0"/>
+
+						<!-- Divider -->
+						<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"
+                                 Margin="0,16,0,16"/>
+
+						<!-- Total -->
+						<Grid ColumnDefinitions="*,Auto">
+							<Label Grid.Column="0" Text="Total:"
+                                   FontSize="16" FontAttributes="Bold"
+                                   TextColor="#1A1A2E" VerticalOptions="Center"/>
+							<Label Grid.Column="1" x:Name="TotalLabel"
+                                   Text="₱115.00"
+                                   FontSize="18" FontAttributes="Bold"
+                                   TextColor="#1A1A2E"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+					</VerticalStackLayout>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<!-- Bottom Buttons -->
+		<Grid Grid.Row="1" ColumnDefinitions="*,Auto"
+              Padding="20,10,20,20" ColumnSpacing="12">
+
+			<!-- Print Receipt -->
+			<Border Grid.Column="0" StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0" HeightRequest="48">
+				<Border.Background>
+					<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+						<GradientStop Color="#00C853" Offset="0.0"/>
+						<GradientStop Color="#085E08" Offset="1.0"/>
+					</LinearGradientBrush>
+				</Border.Background>
+				<Button Text="🖨 Print Receipt"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Clicked="OnPrintReceiptClicked"/>
+			</Border>
+
+			<!-- Back -->
+			<Border Grid.Column="1" StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1" Stroke="#CCCCCC"
+                    HeightRequest="48" WidthRequest="90"
+                    BackgroundColor="White">
+				<Button Text="Back"
+                        BackgroundColor="Transparent"
+                        TextColor="#2D3E50"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Clicked="OnBackClicked"/>
+			</Border>
+
+		</Grid>
+
+	</Grid>
+
+</ContentPage>

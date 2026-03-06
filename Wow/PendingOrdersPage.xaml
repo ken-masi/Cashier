@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Wow"
+             x:Class="Wow.PendingOrdersPage"
+             BackgroundColor="#F4F6F8"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid ColumnDefinitions="200,*" RowDefinitions="*">
+
+		<!-- Sidebar -->
+		<local:SidebarView Grid.Column="0" ActivePage="Pending"/>
+
+		<!-- MAIN CONTENT -->
+		<ScrollView Grid.Column="1">
+			<VerticalStackLayout Spacing="0">
+
+				<!-- Page Title -->
+				<HorizontalStackLayout Margin="20,18,20,8" Spacing="10">
+					<Label Text="Pending Orders" FontSize="28" FontAttributes="Bold"
+                           TextColor="#1A1A2E" VerticalOptions="Center"/>
+				</HorizontalStackLayout>
+
+				<!-- Banner -->
+				<Frame Margin="20,0,20,12" CornerRadius="14" HasShadow="True"
+                       Padding="0" HeightRequest="145" BorderColor="Transparent">
+					<Image Source="pending_banner.png" Aspect="AspectFill"/>
+				</Frame>
+
+				<!-- Tabs -->
+				<HorizontalStackLayout Margin="20,0,20,12" Spacing="8">
+
+					<Frame x:Name="AllOrdersTab" CornerRadius="8" Padding="16,8"
+                           BackgroundColor="#1A1A2E"
+                           HasShadow="False" BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnAllOrdersTab"/>
+						</Frame.GestureRecognizers>
+						<Label x:Name="AllOrdersTabLabel" Text="All Orders"
+                               FontSize="13" FontAttributes="Bold" TextColor="White"/>
+					</Frame>
+
+					<Frame x:Name="PendingTab" BackgroundColor="White" CornerRadius="8"
+                           Padding="16,8" HasShadow="False" BorderColor="#E0E0E0">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnPendingTab"/>
+						</Frame.GestureRecognizers>
+						<Label x:Name="PendingTabLabel" Text="Pending"
+                               FontSize="13" TextColor="#7F8C8D"/>
+					</Frame>
+
+					<Frame x:Name="ApprovedTab" BackgroundColor="White" CornerRadius="8"
+                           Padding="16,8" HasShadow="False" BorderColor="#E0E0E0">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnApprovedTab"/>
+						</Frame.GestureRecognizers>
+						<Label x:Name="ApprovedTabLabel" Text="Approved"
+                               FontSize="13" TextColor="#7F8C8D"/>
+					</Frame>
+
+					<Frame x:Name="OutForDeliveryTab" BackgroundColor="White" CornerRadius="8"
+                           Padding="16,8" HasShadow="False" BorderColor="#E0E0E0">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnOutForDeliveryTab"/>
+						</Frame.GestureRecognizers>
+						<Label x:Name="OutForDeliveryTabLabel" Text="Out for Delivery"
+                               FontSize="13" TextColor="#7F8C8D"/>
+					</Frame>
+
+					<Frame x:Name="CompletedTab" BackgroundColor="White" CornerRadius="8"
+                           Padding="16,8" HasShadow="False" BorderColor="#E0E0E0">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnCompletedTab"/>
+						</Frame.GestureRecognizers>
+						<Label x:Name="CompletedTabLabel" Text="Completed"
+                               FontSize="13" TextColor="#7F8C8D"/>
+					</Frame>
+
+				</HorizontalStackLayout>
+
+				<!-- ORDER CARDS CONTAINER -->
+				<VerticalStackLayout x:Name="OrdersContainer"
+                                     Spacing="14" Padding="20,0,20,20"/>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+	</Grid>
+</ContentPage>

@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Wow"
+             x:Class="Wow.HistoryPage"
+             BackgroundColor="#F4F6F8"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid ColumnDefinitions="200,*" RowDefinitions="*">
+
+		<!-- Sidebar -->
+		<local:SidebarView Grid.Column="0" ActivePage="History"/>
+
+		<!-- MAIN CONTENT -->
+		<ScrollView Grid.Column="1">
+			<VerticalStackLayout Spacing="0">
+
+				<!-- Page Title -->
+				<HorizontalStackLayout Margin="20,18,20,8" Spacing="10">
+					<Frame BackgroundColor="#E8F0FF" CornerRadius="10" WidthRequest="40"
+                           HeightRequest="40" Padding="0" HasShadow="False" BorderColor="Transparent">
+						<Label Text="📦" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center"/>
+					</Frame>
+					<Label Text="History" FontSize="28" FontAttributes="Bold"
+                           TextColor="#1A1A2E" VerticalOptions="Center"/>
+				</HorizontalStackLayout>
+
+				<!-- Banner -->
+				<Frame Margin="20,0,20,12" CornerRadius="14" HasShadow="True"
+                       Padding="0" HeightRequest="145" BorderColor="Transparent">
+					<Grid>
+						<Grid.Background>
+							<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+								<GradientStop Color="#87CEEB" Offset="0.0"/>
+								<GradientStop Color="#4FC3F7" Offset="1.0"/>
+							</LinearGradientBrush>
+						</Grid.Background>
+						<Image Source="history_banner.png" Aspect="AspectFill"/>
+					</Grid>
+				</Frame>
+
+				<!-- Tabs -->
+				<HorizontalStackLayout Margin="20,0,20,12" Spacing="6">
+					<Frame x:Name="TransactionsTabBtn" BackgroundColor="White"
+                           BorderColor="#E0E0E0" CornerRadius="8" Padding="16,8" HasShadow="False">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnTransactionsTabClicked"/>
+						</Frame.GestureRecognizers>
+						<Label Text="Transactions" FontSize="13" TextColor="#7F8C8D"/>
+					</Frame>
+
+					<Frame x:Name="SalesReportsTabBtn" CornerRadius="8" Padding="16,8"
+                           HasShadow="False" BorderColor="Transparent">
+						<Frame.Background>
+							<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+								<GradientStop Color="#1565C0" Offset="0.0"/>
+								<GradientStop Color="#1976D2" Offset="1.0"/>
+							</LinearGradientBrush>
+						</Frame.Background>
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnSalesReportsTabClicked"/>
+						</Frame.GestureRecognizers>
+						<Label Text="Sales Reports" FontSize="13" FontAttributes="Bold" TextColor="White"/>
+					</Frame>
+				</HorizontalStackLayout>
+
+				<!-- ═══════════════════════════════ -->
+				<!--    TRANSACTIONS PANEL           -->
+				<!-- ═══════════════════════════════ -->
+				<VerticalStackLayout x:Name="TransactionsPanel"
+                     IsVisible="False"
+                     Spacing="12"
+                     Margin="20,0,20,20">
+
+					<!-- Search Bar -->
+					<Frame BackgroundColor="White" CornerRadius="10"
+           Padding="12,8" HasShadow="True" BorderColor="Transparent">
+						<HorizontalStackLayout Spacing="10">
+							<Label Text="🔍" FontSize="16" VerticalOptions="Center"/>
+							<Entry Placeholder="Search by order number, customer, or store..."
+                   PlaceholderColor="#AAAAAA"
+                   FontSize="13"
+                   TextColor="#2D3E50"
+                   BackgroundColor="Transparent"
+                   HorizontalOptions="FillAndExpand"
+                   VerticalOptions="Center"/>
+						</HorizontalStackLayout>
+					</Frame>
+
+					<!-- Order Cards Grid (2 columns) -->
+					<Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12">
+
+						<!-- Card 1 -->
+						<Frame Grid.Column="0" Grid.Row="0"
+               BackgroundColor="White" CornerRadius="12"
+               HasShadow="True" Padding="14" BorderColor="Transparent">
+							<VerticalStackLayout Spacing="6">
+								<Grid ColumnDefinitions="Auto,Auto,*,Auto">
+									<Label Grid.Column="0" Text="ORD-0008"
+                           FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+									<Frame Grid.Column="1" BackgroundColor="#E8F5E9" CornerRadius="6"
+                           Padding="6,3" HasShadow="False" BorderColor="Transparent" Margin="6,0,0,0">
+										<Label Text="CASH" FontSize="9" FontAttributes="Bold" TextColor="#2E7D32"/>
+									</Frame>
+									<Label Grid.Column="2" Text=""/>
+									<Frame Grid.Column="3" CornerRadius="8" Padding="10,6"
+                           HasShadow="False" BorderColor="Transparent">
+										<Frame.Background>
+											<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+												<GradientStop Color="#1565C0" Offset="0.0"/>
+												<GradientStop Color="#1976D2" Offset="1.0"/>
+											</LinearGradientBrush>
+										</Frame.Background>
+										<Frame.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnViewDetailsClicked"/>
+										</Frame.GestureRecognizers>
+										<Label Text="View Details" FontSize="11" FontAttributes="Bold" TextColor="White"/>
+									</Frame>
+								</Grid>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Customer:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="James Renoblas" FontSize="11" FontAttributes="Bold" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Store:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Mini Mart" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Cashier:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Maria Cruz" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Date:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="2026-03-02 09:15 AM" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<Label Text="Total: ₱900.00" FontSize="13" FontAttributes="Bold" TextColor="#E53935"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Card 2 -->
+						<Frame Grid.Column="1" Grid.Row="0"
+               BackgroundColor="White" CornerRadius="12"
+               HasShadow="True" Padding="14" BorderColor="Transparent">
+							<VerticalStackLayout Spacing="6">
+								<Grid ColumnDefinitions="Auto,Auto,*,Auto">
+									<Label Grid.Column="0" Text="ORD-0009"
+                           FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+									<Frame Grid.Column="1" BackgroundColor="#E8F5E9" CornerRadius="6"
+                           Padding="6,3" HasShadow="False" BorderColor="Transparent" Margin="6,0,0,0">
+										<Label Text="CASH" FontSize="9" FontAttributes="Bold" TextColor="#2E7D32"/>
+									</Frame>
+									<Label Grid.Column="2" Text=""/>
+									<Frame Grid.Column="3" CornerRadius="8" Padding="10,6"
+                           HasShadow="False" BorderColor="Transparent">
+										<Frame.Background>
+											<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+												<GradientStop Color="#1565C0" Offset="0.0"/>
+												<GradientStop Color="#1976D2" Offset="1.0"/>
+											</LinearGradientBrush>
+										</Frame.Background>
+										<Frame.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnViewDetailsClicked"/>
+										</Frame.GestureRecognizers>
+										<Label Text="View Details" FontSize="11" FontAttributes="Bold" TextColor="White"/>
+									</Frame>
+								</Grid>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Customer:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Masilungan" FontSize="11" FontAttributes="Bold" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Store:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Sari-Sari Store" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Cashier:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Maria Cruz" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Date:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="2026-03-02 10:30 AM" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<Label Text="Total: ₱900.00" FontSize="13" FontAttributes="Bold" TextColor="#E53935"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Card 3 -->
+						<Frame Grid.Column="0" Grid.Row="1"
+               BackgroundColor="White" CornerRadius="12"
+               HasShadow="True" Padding="14" BorderColor="Transparent">
+							<VerticalStackLayout Spacing="6">
+								<Grid ColumnDefinitions="Auto,Auto,*,Auto">
+									<Label Grid.Column="0" Text="ORD-0009"
+                           FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+									<Frame Grid.Column="1" BackgroundColor="#E8F5E9" CornerRadius="6"
+                           Padding="6,3" HasShadow="False" BorderColor="Transparent" Margin="6,0,0,0">
+										<Label Text="CASH" FontSize="9" FontAttributes="Bold" TextColor="#2E7D32"/>
+									</Frame>
+									<Label Grid.Column="2" Text=""/>
+									<Frame Grid.Column="3" CornerRadius="8" Padding="10,6"
+                           HasShadow="False" BorderColor="Transparent">
+										<Frame.Background>
+											<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+												<GradientStop Color="#1565C0" Offset="0.0"/>
+												<GradientStop Color="#1976D2" Offset="1.0"/>
+											</LinearGradientBrush>
+										</Frame.Background>
+										<Frame.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnViewDetailsClicked"/>
+										</Frame.GestureRecognizers>
+										<Label Text="View Details" FontSize="11" FontAttributes="Bold" TextColor="White"/>
+									</Frame>
+								</Grid>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Customer:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Masilungan" FontSize="11" FontAttributes="Bold" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Store:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Sari-Sari Store" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Cashier:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Maria Cruz" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Date:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="2026-03-02 10:30 AM" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<Label Text="Total: ₱900.00" FontSize="13" FontAttributes="Bold" TextColor="#E53935"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Card 4 -->
+						<Frame Grid.Column="1" Grid.Row="1"
+               BackgroundColor="White" CornerRadius="12"
+               HasShadow="True" Padding="14" BorderColor="Transparent">
+							<VerticalStackLayout Spacing="6">
+								<Grid ColumnDefinitions="Auto,Auto,*,Auto">
+									<Label Grid.Column="0" Text="ORD-0009"
+                           FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+									<Frame Grid.Column="1" BackgroundColor="#E3F2FD" CornerRadius="6"
+                           Padding="6,3" HasShadow="False" BorderColor="Transparent" Margin="6,0,0,0">
+										<Label Text="GCASH" FontSize="9" FontAttributes="Bold" TextColor="#1565C0"/>
+									</Frame>
+									<Label Grid.Column="2" Text=""/>
+									<Frame Grid.Column="3" CornerRadius="8" Padding="10,6"
+                           HasShadow="False" BorderColor="Transparent">
+										<Frame.Background>
+											<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+												<GradientStop Color="#1565C0" Offset="0.0"/>
+												<GradientStop Color="#1976D2" Offset="1.0"/>
+											</LinearGradientBrush>
+										</Frame.Background>
+										<Frame.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnViewDetailsClicked"/>
+										</Frame.GestureRecognizers>
+										<Label Text="View Details" FontSize="11" FontAttributes="Bold" TextColor="White"/>
+									</Frame>
+								</Grid>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Customer:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Masilungan" FontSize="11" FontAttributes="Bold" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Store:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Sari-Sari Store" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Cashier:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Maria Cruz" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Date:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="2026-03-02 10:30 AM" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<Label Text="Total: ₱900.00" FontSize="13" FontAttributes="Bold" TextColor="#E53935"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Card 5 -->
+						<Frame Grid.Column="0" Grid.Row="2"
+               BackgroundColor="White" CornerRadius="12"
+               HasShadow="True" Padding="14" BorderColor="Transparent">
+							<VerticalStackLayout Spacing="6">
+								<Grid ColumnDefinitions="Auto,Auto,*,Auto">
+									<Label Grid.Column="0" Text="ORD-0009"
+                           FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+									<Frame Grid.Column="1" BackgroundColor="#E8F5E9" CornerRadius="6"
+                           Padding="6,3" HasShadow="False" BorderColor="Transparent" Margin="6,0,0,0">
+										<Label Text="CASH" FontSize="9" FontAttributes="Bold" TextColor="#2E7D32"/>
+									</Frame>
+									<Label Grid.Column="2" Text=""/>
+									<Frame Grid.Column="3" CornerRadius="8" Padding="10,6"
+                           HasShadow="False" BorderColor="Transparent">
+										<Frame.Background>
+											<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+												<GradientStop Color="#1565C0" Offset="0.0"/>
+												<GradientStop Color="#1976D2" Offset="1.0"/>
+											</LinearGradientBrush>
+										</Frame.Background>
+										<Frame.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnViewDetailsClicked"/>
+										</Frame.GestureRecognizers>
+										<Label Text="View Details" FontSize="11" FontAttributes="Bold" TextColor="White"/>
+									</Frame>
+								</Grid>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Customer:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Masilungan" FontSize="11" FontAttributes="Bold" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Store:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Sari-Sari Store" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Cashier:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Maria Cruz" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Date:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="2026-03-02 10:30 AM" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<Label Text="Total: ₱900.00" FontSize="13" FontAttributes="Bold" TextColor="#E53935"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Card 6 -->
+						<Frame Grid.Column="1" Grid.Row="2"
+               BackgroundColor="White" CornerRadius="12"
+               HasShadow="True" Padding="14" BorderColor="Transparent">
+							<VerticalStackLayout Spacing="6">
+								<Grid ColumnDefinitions="Auto,Auto,*,Auto">
+									<Label Grid.Column="0" Text="ORD-0009"
+                           FontSize="13" FontAttributes="Bold" TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+									<Frame Grid.Column="1" BackgroundColor="#E3F2FD" CornerRadius="6"
+                           Padding="6,3" HasShadow="False" BorderColor="Transparent" Margin="6,0,0,0">
+										<Label Text="GCASH" FontSize="9" FontAttributes="Bold" TextColor="#1565C0"/>
+									</Frame>
+									<Label Grid.Column="2" Text=""/>
+									<Frame Grid.Column="3" CornerRadius="8" Padding="10,6"
+                           HasShadow="False" BorderColor="Transparent">
+										<Frame.Background>
+											<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+												<GradientStop Color="#1565C0" Offset="0.0"/>
+												<GradientStop Color="#1976D2" Offset="1.0"/>
+											</LinearGradientBrush>
+										</Frame.Background>
+										<Frame.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnViewDetailsClicked"/>
+										</Frame.GestureRecognizers>
+										<Label Text="View Details" FontSize="11" FontAttributes="Bold" TextColor="White"/>
+									</Frame>
+								</Grid>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Customer:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Masilungan" FontSize="11" FontAttributes="Bold" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Store:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Ken Sari-Sari Store" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Cashier:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="Maria Cruz" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+								<HorizontalStackLayout Spacing="4">
+									<Label Text="Date:" FontSize="11" TextColor="#AAAAAA"/>
+									<Label Text="2026-03-02 10:30 AM" FontSize="11" TextColor="#2D3E50"/>
+								</HorizontalStackLayout>
+
+								<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+								<Label Text="Total: ₱900.00" FontSize="13" FontAttributes="Bold" TextColor="#E53935"/>
+							</VerticalStackLayout>
+						</Frame>
+
+					</Grid>
+
+				</VerticalStackLayout>
+
+				<!-- ═══════════════════════════════ -->
+				<!--    SALES REPORTS PANEL          -->
+				<!-- ═══════════════════════════════ -->
+				<VerticalStackLayout x:Name="SalesReportsPanel"
+                                     IsVisible="True"
+                                     Spacing="0">
+
+					<!-- Period Filter -->
+					<HorizontalStackLayout Margin="20,0,20,16" Spacing="8">
+						<Label Text="📅 Report Period:" FontSize="12"
+                               TextColor="#7F8C8D" VerticalOptions="Center"/>
+
+						<Frame x:Name="DailyBtn" CornerRadius="6" Padding="12,6"
+                               HasShadow="False" BorderColor="Transparent">
+							<Frame.Background>
+								<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+									<GradientStop Color="#00C853" Offset="0.0"/>
+									<GradientStop Color="#085E08" Offset="1.0"/>
+								</LinearGradientBrush>
+							</Frame.Background>
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnDailyClicked"/>
+							</Frame.GestureRecognizers>
+							<Label Text="Daily" FontSize="12" FontAttributes="Bold" TextColor="White"/>
+						</Frame>
+
+						<Frame x:Name="WeeklyBtn" BackgroundColor="White" CornerRadius="6"
+                               Padding="12,6" HasShadow="False" BorderColor="#E0E0E0">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnWeeklyClicked"/>
+							</Frame.GestureRecognizers>
+							<Label Text="Weekly" FontSize="12" TextColor="#7F8C8D"/>
+						</Frame>
+
+						<Frame x:Name="MonthlyBtn" BackgroundColor="White" CornerRadius="6"
+                               Padding="12,6" HasShadow="False" BorderColor="#E0E0E0">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnMonthlyClicked"/>
+							</Frame.GestureRecognizers>
+							<Label Text="Monthly" FontSize="12" TextColor="#7F8C8D"/>
+						</Frame>
+					</HorizontalStackLayout>
+
+					<!-- Sales Summary Card -->
+					<Frame Margin="20,0,20,12" BackgroundColor="White" CornerRadius="14"
+                           HasShadow="True" Padding="16" BorderColor="Transparent">
+						<VerticalStackLayout Spacing="14">
+
+							<Grid ColumnDefinitions="*,Auto">
+								<Label Grid.Column="0" x:Name="SummaryTitleLabel"
+                                       Text="Sales Summary (daily)"
+                                       FontSize="14" FontAttributes="Bold"
+                                       TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Frame Grid.Column="1" BackgroundColor="White" CornerRadius="8"
+                                       Padding="12,7" HasShadow="False" BorderColor="#E0E0E0">
+									<Frame.GestureRecognizers>
+										<TapGestureRecognizer Tapped="OnExportClicked"/>
+									</Frame.GestureRecognizers>
+									<HorizontalStackLayout Spacing="6">
+										<Label Text="⬇" FontSize="13" TextColor="#2D3E50" VerticalOptions="Center"/>
+										<Label Text="Export" FontSize="13" FontAttributes="Bold"
+                                               TextColor="#2D3E50" VerticalOptions="Center"/>
+									</HorizontalStackLayout>
+								</Frame>
+							</Grid>
+
+							<Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+
+								<Frame Grid.Column="0" CornerRadius="12" Padding="14,14"
+                                       HasShadow="False" BorderColor="Transparent">
+									<Frame.Background>
+										<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+											<GradientStop Color="#1565C0" Offset="0.0"/>
+											<GradientStop Color="#1976D2" Offset="1.0"/>
+										</LinearGradientBrush>
+									</Frame.Background>
+									<VerticalStackLayout Spacing="6">
+										<HorizontalStackLayout Spacing="6">
+											<Label Text="💰" FontSize="13" VerticalOptions="Center"/>
+											<Label Text="Total Sales" FontSize="11" TextColor="#BBDEFB" VerticalOptions="Center"/>
+										</HorizontalStackLayout>
+										<Label x:Name="TotalSalesLabel" Text="₱5,700"
+                                               FontSize="22" FontAttributes="Bold" TextColor="White"/>
+									</VerticalStackLayout>
+								</Frame>
+
+								<Frame Grid.Column="1" CornerRadius="12" Padding="14,14"
+                                       HasShadow="False" BorderColor="Transparent">
+									<Frame.Background>
+										<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+											<GradientStop Color="#2E7D32" Offset="0.0"/>
+											<GradientStop Color="#388E3C" Offset="1.0"/>
+										</LinearGradientBrush>
+									</Frame.Background>
+									<VerticalStackLayout Spacing="6">
+										<HorizontalStackLayout Spacing="6">
+											<Label Text="🧾" FontSize="13" VerticalOptions="Center"/>
+											<Label Text="Transactions" FontSize="11" TextColor="#C8E6C9" VerticalOptions="Center"/>
+										</HorizontalStackLayout>
+										<Label x:Name="TransactionsLabel" Text="5"
+                                               FontSize="22" FontAttributes="Bold" TextColor="White"/>
+									</VerticalStackLayout>
+								</Frame>
+
+								<Frame Grid.Column="2" CornerRadius="12" Padding="14,14"
+                                       HasShadow="False" BorderColor="Transparent">
+									<Frame.Background>
+										<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+											<GradientStop Color="#6A1B9A" Offset="0.0"/>
+											<GradientStop Color="#7B1FA2" Offset="1.0"/>
+										</LinearGradientBrush>
+									</Frame.Background>
+									<VerticalStackLayout Spacing="6">
+										<HorizontalStackLayout Spacing="6">
+											<Label Text="💵" FontSize="13" VerticalOptions="Center"/>
+											<Label Text="Cash Sales" FontSize="11" TextColor="#E1BEE7" VerticalOptions="Center"/>
+										</HorizontalStackLayout>
+										<Label x:Name="CashSalesLabel" Text="₱3,675"
+                                               FontSize="22" FontAttributes="Bold" TextColor="White"/>
+									</VerticalStackLayout>
+								</Frame>
+
+								<Frame Grid.Column="3" CornerRadius="12" Padding="14,14"
+                                       HasShadow="False" BorderColor="Transparent">
+									<Frame.Background>
+										<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+											<GradientStop Color="#E65100" Offset="0.0"/>
+											<GradientStop Color="#F57C00" Offset="1.0"/>
+										</LinearGradientBrush>
+									</Frame.Background>
+									<VerticalStackLayout Spacing="6">
+										<HorizontalStackLayout Spacing="6">
+											<Label Text="📱" FontSize="13" VerticalOptions="Center"/>
+											<Label Text="GCash Sales" FontSize="11" TextColor="#FFE0B2" VerticalOptions="Center"/>
+										</HorizontalStackLayout>
+										<Label x:Name="GCashSalesLabel" Text="₱2,025"
+                                               FontSize="22" FontAttributes="Bold" TextColor="White"/>
+									</VerticalStackLayout>
+								</Frame>
+
+							</Grid>
+
+						</VerticalStackLayout>
+					</Frame>
+
+					<!-- Top Selling Items Table -->
+					<Frame Margin="20,0,20,20" BackgroundColor="White" CornerRadius="14"
+                           HasShadow="True" Padding="16" BorderColor="Transparent">
+						<VerticalStackLayout Spacing="0">
+
+							<HorizontalStackLayout Spacing="8" Margin="0,0,0,12">
+								<Label Text="📈" FontSize="16" VerticalOptions="Center"/>
+								<Label Text="Top Selling Items" FontSize="14" FontAttributes="Bold"
+                                       TextColor="#2D3E50" VerticalOptions="Center"/>
+							</HorizontalStackLayout>
+
+							<Grid ColumnDefinitions="40,*,110,110,100"
+                                  BackgroundColor="#F8F9FA" Padding="10,10">
+								<Label Grid.Column="0" Text="Rank" FontSize="11" FontAttributes="Bold" TextColor="#7F8C8D"/>
+								<Label Grid.Column="1" Text="Product Name" FontSize="11" FontAttributes="Bold" TextColor="#7F8C8D"/>
+								<Label Grid.Column="2" Text="Qty Sold" FontSize="11" FontAttributes="Bold" TextColor="#7F8C8D" HorizontalOptions="Center"/>
+								<Label Grid.Column="3" Text="Total Revenue" FontSize="11" FontAttributes="Bold" TextColor="#7F8C8D" HorizontalOptions="Center"/>
+								<Label Grid.Column="4" Text="Stock Left" FontSize="11" FontAttributes="Bold" TextColor="#7F8C8D" HorizontalOptions="End"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#E8E8E8"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#FFC107" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="1" FontSize="11" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Coca Cola 1.5L" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="32 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱1,440" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="118 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#9E9E9E" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="2" FontSize="11" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Pepsi 1.5L" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="25 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱1,125" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="95 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#CD7F32" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="3" FontSize="11" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Coca Cola 500ml" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="24 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱600" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="61 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#BDBDBD" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="4" FontSize="11" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Sprite 500ml" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="24 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱600" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="0 bottles" FontSize="12" TextColor="#E53935" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#BDBDBD" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="5" FontSize="11" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Mountain Dew 1.5L" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="15 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱675" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="50 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#BDBDBD" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="6" FontSize="11" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Royal 1.5L" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="10 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱450" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="68 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#BDBDBD" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="7" FontSize="11" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Fanta Orange 1.5L" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="10 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱450" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="78 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+							<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"/>
+
+							<Grid ColumnDefinitions="40,*,110,110,100" Padding="10,10">
+								<Frame Grid.Column="0" BackgroundColor="#BDBDBD" CornerRadius="12" WidthRequest="24" HeightRequest="24" Padding="0" HasShadow="False" BorderColor="Transparent" HorizontalOptions="Start">
+									<Label Text="8" FontSize="11" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<Label Grid.Column="1" Text="Sprite 1.5L" FontSize="12" TextColor="#2D3E50" VerticalOptions="Center"/>
+								<Label Grid.Column="2" Text="8 units" FontSize="12" TextColor="#7F8C8D" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="3" Text="₱360" FontSize="12" FontAttributes="Bold" TextColor="#2D3E50" HorizontalOptions="Center" VerticalOptions="Center"/>
+								<Label Grid.Column="4" Text="77 bottles" FontSize="12" TextColor="#2E7D32" FontAttributes="Bold" HorizontalOptions="End" VerticalOptions="Center"/>
+							</Grid>
+
+						</VerticalStackLayout>
+					</Frame>
+
+				</VerticalStackLayout>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+	</Grid>
+
+</ContentPage>

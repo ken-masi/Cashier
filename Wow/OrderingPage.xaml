@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Wow"
+             x:Class="Wow.OrderingPage"
+             BackgroundColor="#F4F6F8"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid ColumnDefinitions="200,*"
+          RowDefinitions="*,Auto">
+
+		<!-- Sidebar -->
+		<local:SidebarView Grid.Column="0"
+                           Grid.Row="0"
+                           Grid.RowSpan="2"
+                           ActivePage="Orders"/>
+
+		<!-- ═══════════════════════════════ -->
+		<!--        MAIN CONTENT             -->
+		<!-- ═══════════════════════════════ -->
+		<Grid Grid.Column="1"
+              Grid.Row="0"
+              RowDefinitions="Auto,Auto,Auto,*">
+
+			<!-- Page Title -->
+			<Label Grid.Row="0"
+                   Text="Orders"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1A1A2E"
+                   Margin="20,18,20,8"/>
+
+			<!-- Banner -->
+			<Frame Grid.Row="1"
+                   Margin="20,0,20,10"
+                   CornerRadius="14"
+                   HasShadow="True"
+                   Padding="0"
+                   HeightRequest="150"
+                   BorderColor="Transparent">
+				<Grid>
+					<Grid.Background>
+						<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+							<GradientStop Color="#E53935" Offset="0.0"/>
+							<GradientStop Color="#B71C1C" Offset="1.0"/>
+						</LinearGradientBrush>
+					</Grid.Background>
+					<Image Source="coca_cola_banner.png" Aspect="AspectFill"/>
+				</Grid>
+			</Frame>
+
+			<!-- Search Bar -->
+			<Frame Grid.Row="2"
+                   Margin="20,0,20,10"
+                   CornerRadius="10"
+                   HasShadow="False"
+                   Padding="0"
+                   BorderColor="#E0E0E0"
+                   BackgroundColor="White">
+				<Grid ColumnDefinitions="Auto,*,Auto">
+					<Label Grid.Column="0"
+                           Text="🔍"
+                           FontSize="15"
+                           VerticalOptions="Center"
+                           Margin="12,0,0,0"/>
+					<Entry Grid.Column="1"
+                           x:Name="SearchEntry"
+                           Placeholder="Search products..."
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="#2D3E50"
+                           BackgroundColor="Transparent"
+                           HeightRequest="40"
+                           Margin="8,0,0,0"/>
+					<Label Grid.Column="2"
+                           Text="☆"
+                           FontSize="18"
+                           TextColor="#CCCCCC"
+                           VerticalOptions="Center"
+                           Margin="0,0,12,0"/>
+				</Grid>
+			</Frame>
+
+			<!-- Products Grid -->
+			<ScrollView Grid.Row="3">
+				<VerticalStackLayout Padding="20,0,20,15" Spacing="12">
+
+					<!-- Row 1: 4 Products -->
+					<Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+
+						<!-- Coca Cola -->
+						<Frame Grid.Column="0"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="0"
+                               BorderColor="Transparent"
+                               HeightRequest="175">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnProductClicked"
+                                                      CommandParameter="Coca Cola|80|🥤|43"/>
+							</Frame.GestureRecognizers>
+							<Grid RowDefinitions="*,Auto">
+								<Frame Grid.Row="0" BackgroundColor="#FFF8F8" CornerRadius="14"
+                                       Padding="10" HasShadow="False" BorderColor="Transparent">
+									<Label Text="🥤" FontSize="55"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<VerticalStackLayout Grid.Row="1" Padding="10,6" Spacing="1">
+									<Label Text="₱80.00" FontSize="12"
+                                           FontAttributes="Bold" TextColor="#E53935"/>
+									<Label Text="Coca Cola" FontSize="11" TextColor="#2D3E50"/>
+								</VerticalStackLayout>
+							</Grid>
+						</Frame>
+
+						<!-- Diet Coke -->
+						<Frame Grid.Column="1"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="0"
+                               BorderColor="Transparent"
+                               HeightRequest="175">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnProductClicked"
+                                                      CommandParameter="Diet Coke|80|🥫|50"/>
+							</Frame.GestureRecognizers>
+							<Grid RowDefinitions="*,Auto">
+								<Frame Grid.Row="0" BackgroundColor="#F8F8FF" CornerRadius="14"
+                                       Padding="10" HasShadow="False" BorderColor="Transparent">
+									<Label Text="🥫" FontSize="55"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<VerticalStackLayout Grid.Row="1" Padding="10,6" Spacing="1">
+									<Label Text="₱80.00" FontSize="12"
+                                           FontAttributes="Bold" TextColor="#E53935"/>
+									<Label Text="Diet Coke" FontSize="11" TextColor="#2D3E50"/>
+								</VerticalStackLayout>
+							</Grid>
+						</Frame>
+
+						<!-- Coke Zero -->
+						<Frame Grid.Column="2"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="0"
+                               BorderColor="Transparent"
+                               HeightRequest="175">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnProductClicked"
+                                                      CommandParameter="Coke Zero|80|🍾|30"/>
+							</Frame.GestureRecognizers>
+							<Grid RowDefinitions="*,Auto">
+								<Frame Grid.Row="0" BackgroundColor="#FFF8F8" CornerRadius="14"
+                                       Padding="10" HasShadow="False" BorderColor="Transparent">
+									<Label Text="🍾" FontSize="55"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<VerticalStackLayout Grid.Row="1" Padding="10,6" Spacing="1">
+									<Label Text="₱80.00" FontSize="12"
+                                           FontAttributes="Bold" TextColor="#E53935"/>
+									<Label Text="Coke Zero" FontSize="11" TextColor="#2D3E50"/>
+								</VerticalStackLayout>
+							</Grid>
+						</Frame>
+
+						<!-- Sprite -->
+						<Frame Grid.Column="3"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="0"
+                               BorderColor="Transparent"
+                               HeightRequest="175">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnProductClicked"
+                                                      CommandParameter="Sprite|80|🧃|25"/>
+							</Frame.GestureRecognizers>
+							<Grid RowDefinitions="*,Auto">
+								<Frame Grid.Row="0" BackgroundColor="#F0FFF0" CornerRadius="14"
+                                       Padding="10" HasShadow="False" BorderColor="Transparent">
+									<Label Text="🧃" FontSize="55"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+								</Frame>
+								<VerticalStackLayout Grid.Row="1" Padding="10,6" Spacing="1">
+									<Label Text="₱80.00" FontSize="12"
+                                           FontAttributes="Bold" TextColor="#E53935"/>
+									<Label Text="Sprite" FontSize="11" TextColor="#2D3E50"/>
+								</VerticalStackLayout>
+							</Grid>
+						</Frame>
+
+					</Grid>
+
+					<!-- Row 2: Empty placeholders -->
+					<Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+						<Frame Grid.Column="0" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+						<Frame Grid.Column="1" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+						<Frame Grid.Column="2" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+						<Frame Grid.Column="3" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+					</Grid>
+
+					<!-- Row 3: Empty placeholders -->
+					<Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+						<Frame Grid.Column="0" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+						<Frame Grid.Column="1" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+						<Frame Grid.Column="2" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+						<Frame Grid.Column="3" BackgroundColor="White" CornerRadius="14"
+                               HasShadow="True" HeightRequest="175" BorderColor="Transparent"/>
+					</Grid>
+
+				</VerticalStackLayout>
+			</ScrollView>
+
+		</Grid>
+
+		<!-- ═══════════════════════════════ -->
+		<!--        BOTTOM BAR               -->
+		<!-- ═══════════════════════════════ -->
+		<Frame Grid.Column="1"
+               Grid.Row="1"
+               BackgroundColor="White"
+               BorderColor="#E0E0E0"
+               CornerRadius="0"
+               Padding="20,10"
+               HasShadow="True">
+			<Grid ColumnDefinitions="*,Auto">
+
+				<HorizontalStackLayout Grid.Column="0"
+                                       VerticalOptions="Center"
+                                       Spacing="8">
+					<Label Text="Total:"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+					<Label x:Name="CartTotalLabel"
+                           Text="₱0.00"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#085E08"
+                           VerticalOptions="Center"/>
+				</HorizontalStackLayout>
+
+				<VerticalStackLayout Grid.Column="1"
+                                     Spacing="5"
+                                     VerticalOptions="Center">
+
+					<Border StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            HeightRequest="38"
+                            WidthRequest="180">
+						<Border.Background>
+							<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+								<GradientStop Color="#00C853" Offset="0.0"/>
+								<GradientStop Color="#085E08" Offset="1.0"/>
+							</LinearGradientBrush>
+						</Border.Background>
+						<Button Text="Checkout &amp; Pay"
+                                BackgroundColor="Transparent"
+                                TextColor="White"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                Clicked="OnCheckoutClicked"/>
+					</Border>
+
+					<Border StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1"
+                            Stroke="#CCCCCC"
+                            HeightRequest="38"
+                            WidthRequest="180"
+                            BackgroundColor="White">
+						<Button Text="Clear Cart"
+                                BackgroundColor="Transparent"
+                                TextColor="#7F8C8D"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                Clicked="OnClearCartClicked"/>
+					</Border>
+
+				</VerticalStackLayout>
+
+			</Grid>
+		</Frame>
+
+		<!-- ═══════════════════════════════ -->
+		<!--   PRODUCT DETAIL POPUP          -->
+		<!-- ═══════════════════════════════ -->
+		<Grid x:Name="ProductOverlay"
+              IsVisible="False"
+              Grid.Column="0"
+              Grid.ColumnSpan="2"
+              Grid.Row="0"
+              Grid.RowSpan="2"
+              BackgroundColor="#80000000">
+			<Grid.GestureRecognizers>
+				<TapGestureRecognizer Tapped="OnProductOverlayTapped"/>
+			</Grid.GestureRecognizers>
+
+			<Frame BackgroundColor="White"
+                   CornerRadius="20"
+                   HasShadow="True"
+                   Padding="24"
+                   BorderColor="Transparent"
+                   WidthRequest="320"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center">
+				<Frame.GestureRecognizers>
+					<TapGestureRecognizer Tapped="OnProductCardTapped"/>
+				</Frame.GestureRecognizers>
+
+				<VerticalStackLayout Spacing="0">
+
+					<!-- Product Image -->
+					<Frame x:Name="ProductImageFrame"
+                           BackgroundColor="#FFF8F8"
+                           CornerRadius="16"
+                           HeightRequest="180"
+                           Padding="10"
+                           HasShadow="False"
+                           BorderColor="Transparent"
+                           Margin="0,0,0,16">
+						<Label x:Name="ProductEmoji"
+                               Text="🥤"
+                               FontSize="90"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+					</Frame>
+
+					<!-- Product Name -->
+					<Label x:Name="PopupProductName"
+                           Text="Coca Cola"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1A1A2E"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,6"/>
+
+					<!-- Price -->
+					<HorizontalStackLayout HorizontalOptions="Center"
+                                           Spacing="4" Margin="0,0,0,6">
+						<Label Text="Price:"
+                               FontSize="14" TextColor="#7F8C8D"
+                               VerticalOptions="Center"/>
+						<Label x:Name="PopupProductPrice"
+                               Text="₱80.00"
+                               FontSize="14" FontAttributes="Bold"
+                               TextColor="#E53935"
+                               VerticalOptions="Center"/>
+					</HorizontalStackLayout>
+
+					<!-- Available Stock -->
+					<HorizontalStackLayout HorizontalOptions="Center"
+                                           Spacing="4" Margin="0,0,0,20">
+						<Label Text="Available Stock:"
+                               FontSize="13" TextColor="#7F8C8D"
+                               VerticalOptions="Center"/>
+						<Label x:Name="PopupProductStock"
+                               Text="43"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="#085E08"
+                               VerticalOptions="Center"/>
+					</HorizontalStackLayout>
+
+					<!-- Divider -->
+					<BoxView HeightRequest="1" BackgroundColor="#F0F0F0"
+                             Margin="0,0,0,16"/>
+
+					<!-- Quantity Selector -->
+					<Grid ColumnDefinitions="Auto,*,Auto"
+                          HorizontalOptions="Center"
+                          WidthRequest="160"
+                          Margin="0,0,0,20">
+
+						<Border Grid.Column="0"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="1"
+                                Stroke="#E0E0E0"
+                                HeightRequest="40"
+                                WidthRequest="40"
+                                BackgroundColor="White"
+                                HorizontalOptions="Center">
+							<Button Text="−"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#2D3E50"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    Clicked="OnMinusClicked"/>
+						</Border>
+
+						<Label Grid.Column="1"
+                               x:Name="QuantityLabel"
+                               Text="1"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1A1A2E"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+
+						<Border Grid.Column="2"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0"
+                                HeightRequest="40"
+                                WidthRequest="40"
+                                HorizontalOptions="Center">
+							<Border.Background>
+								<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+									<GradientStop Color="#00C853" Offset="0.0"/>
+									<GradientStop Color="#085E08" Offset="1.0"/>
+								</LinearGradientBrush>
+							</Border.Background>
+							<Button Text="+"
+                                    BackgroundColor="Transparent"
+                                    TextColor="White"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    Clicked="OnPlusClicked"/>
+						</Border>
+
+					</Grid>
+
+					<!-- Cancel + Add to Cart -->
+					<Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+						<Border Grid.Column="0"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="1"
+                                Stroke="#E0E0E0"
+                                HeightRequest="44"
+                                BackgroundColor="White">
+							<Button Text="Cancel"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#7F8C8D"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    Clicked="OnProductCancelClicked"/>
+						</Border>
+
+						<Border Grid.Column="1"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="0"
+                                HeightRequest="44">
+							<Border.Background>
+								<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+									<GradientStop Color="#00C853" Offset="0.0"/>
+									<GradientStop Color="#085E08" Offset="1.0"/>
+								</LinearGradientBrush>
+							</Border.Background>
+							<Button Text="Add to Cart"
+                                    BackgroundColor="Transparent"
+                                    TextColor="White"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    Clicked="OnAddToCartClicked"/>
+						</Border>
+
+					</Grid>
+
+				</VerticalStackLayout>
+			</Frame>
+
+		</Grid>
+
+	</Grid>
+
+</ContentPage>

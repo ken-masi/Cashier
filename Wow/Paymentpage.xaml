@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Wow"
+             x:Class="Wow.PaymentPage"
+             BackgroundColor="#F4F6F8"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,*,Auto">
+
+		<!-- TOP HEADER BAR -->
+		<Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto"
+              BackgroundColor="White" Padding="16,12" HeightRequest="60">
+			<Button Grid.Column="0" Text="← Back More"
+                    BackgroundColor="Transparent" TextColor="#7F8C8D"
+                    FontSize="13" Padding="0" HorizontalOptions="Start"
+                    Clicked="OnBackMoreClicked"/>
+			<HorizontalStackLayout Grid.Column="1" HorizontalOptions="Center"
+                                   Spacing="10" VerticalOptions="Center">
+				<Image Source="logo.png" WidthRequest="48" HeightRequest="48"/>
+				<Label Text="Payment" FontSize="32" FontAttributes="Bold"
+                       TextColor="#1A1A2E" VerticalOptions="Center"/>
+			</HorizontalStackLayout>
+			<Button Grid.Column="2" Text="Complete Order"
+                    BackgroundColor="Transparent" TextColor="#7F8C8D"
+                    FontSize="13" Padding="0" HorizontalOptions="End"
+                    Clicked="OnCompleteOrderClicked"/>
+		</Grid>
+
+		<!-- SCROLLABLE FORM -->
+		<ScrollView Grid.Row="1">
+			<VerticalStackLayout Padding="60,20,60,20" Spacing="0">
+				<Frame BackgroundColor="White" CornerRadius="16"
+                       HasShadow="True" Padding="24,20" BorderColor="Transparent">
+					<VerticalStackLayout Spacing="16">
+
+						<!-- Payment Method -->
+						<Label Text="Payment Method" FontSize="13"
+                               FontAttributes="Bold" TextColor="#2D3E50"/>
+						<Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+
+							<!-- Cash (inactive by default) -->
+							<Frame x:Name="CashBtn" Grid.Column="0"
+                                   BackgroundColor="White" CornerRadius="8"
+                                   BorderColor="#E0E0E0" Padding="0"
+                                   HasShadow="False" HeightRequest="42">
+								<Frame.GestureRecognizers>
+									<TapGestureRecognizer Tapped="OnCashSelected"/>
+								</Frame.GestureRecognizers>
+								<HorizontalStackLayout HorizontalOptions="Center"
+                                                       VerticalOptions="Center" Spacing="6">
+									<Label Text="💵" FontSize="14" VerticalOptions="Center"/>
+									<Label x:Name="CashLabel" Text="Cash" FontSize="13"
+                                           TextColor="#7F8C8D" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+							</Frame>
+
+							<!-- GCash (active by default) -->
+							<Frame x:Name="GCashBtn" Grid.Column="1"
+                                   BackgroundColor="White" CornerRadius="8"
+                                   BorderColor="#1565C0" Padding="0"
+                                   HasShadow="False" HeightRequest="42">
+								<Frame.GestureRecognizers>
+									<TapGestureRecognizer Tapped="OnGCashSelected"/>
+								</Frame.GestureRecognizers>
+								<HorizontalStackLayout HorizontalOptions="Center"
+                                                       VerticalOptions="Center" Spacing="6">
+									<Label Text="📱" FontSize="14" VerticalOptions="Center"/>
+									<Label x:Name="GCashLabel" Text="GCash" FontSize="13"
+                                           TextColor="#1565C0" FontAttributes="Bold"
+                                           VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+							</Frame>
+						</Grid>
+
+						<!-- Customer Type -->
+						<Label Text="Customer Type" FontSize="13"
+                               FontAttributes="Bold" TextColor="#2D3E50"/>
+						<Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+
+							<!-- New Customer (inactive by default) -->
+							<Frame x:Name="NewCustomerBtn" Grid.Column="0"
+                                   BackgroundColor="White" CornerRadius="8"
+                                   BorderColor="#E0E0E0" Padding="0"
+                                   HasShadow="False" HeightRequest="42">
+								<Frame.GestureRecognizers>
+									<TapGestureRecognizer Tapped="OnNewCustomerSelected"/>
+								</Frame.GestureRecognizers>
+								<Label x:Name="NewCustomerLabel" Text="New Customer"
+                                       FontSize="13" TextColor="#7F8C8D"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+							</Frame>
+
+							<!-- Existing Customer (active by default) -->
+							<Frame x:Name="ExistingCustomerBtn" Grid.Column="1"
+                                   BackgroundColor="White" CornerRadius="8"
+                                   BorderColor="#2E7D32" Padding="0"
+                                   HasShadow="False" HeightRequest="42">
+								<Frame.GestureRecognizers>
+									<TapGestureRecognizer Tapped="OnExistingCustomerSelected"/>
+								</Frame.GestureRecognizers>
+								<Label x:Name="ExistingCustomerLabel" Text="Existing Customer"
+                                       FontSize="13" TextColor="#2E7D32" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+							</Frame>
+						</Grid>
+
+						<!-- NEW CUSTOMER FIELDS -->
+						<VerticalStackLayout x:Name="NewCustomerPanel"
+                                             IsVisible="False" Spacing="14">
+
+							<!-- Name -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="👤" FontSize="13"/>
+									<Label Text="Name" FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="NewNameEntry" Placeholder="Enter name"
+                                           PlaceholderColor="#BDBDBD" FontSize="13"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- Address -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="📍" FontSize="13"/>
+									<Label Text="Address" FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="NewAddressEntry" Placeholder="Enter address"
+                                           PlaceholderColor="#BDBDBD" FontSize="13"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- Phone No. -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="📞" FontSize="13"/>
+									<Label Text="Phone No." FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="NewPhoneEntry" Placeholder="Enter phone number"
+                                           PlaceholderColor="#BDBDBD" Keyboard="Telephone"
+                                           FontSize="13" TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+						</VerticalStackLayout>
+
+						<!-- EXISTING CUSTOMER FIELDS -->
+						<VerticalStackLayout x:Name="ExistingCustomerPanel"
+                                             IsVisible="True" Spacing="14">
+
+							<!-- Customer Name -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="👤" FontSize="13"/>
+									<Label Text="Customer Name" FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="ExistingNameEntry" Placeholder="Enter customer name"
+                                           PlaceholderColor="#BDBDBD" FontSize="13"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- Address -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="📍" FontSize="13"/>
+									<Label Text="Address" FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="ExistingAddressEntry" Placeholder="Enter address"
+                                           PlaceholderColor="#BDBDBD" FontSize="13"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- Store Name -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="🏪" FontSize="13"/>
+									<Label Text="Store Name" FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="ExistingStoreEntry" Placeholder="Enter store name"
+                                           PlaceholderColor="#BDBDBD" FontSize="13"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- Phone No. -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="📞" FontSize="13"/>
+									<Label Text="Phone No." FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="ExistingPhoneEntry" Placeholder="Enter phone number"
+                                           PlaceholderColor="#BDBDBD" Keyboard="Telephone"
+                                           FontSize="13" TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- Email -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="✉️" FontSize="13"/>
+									<Label Text="Email" FontSize="12" FontAttributes="Bold"
+                                           TextColor="#2D3E50" VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="ExistingEmailEntry" Placeholder="Enter email"
+                                           PlaceholderColor="#BDBDBD" Keyboard="Email"
+                                           FontSize="13" TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+						</VerticalStackLayout>
+
+						<!-- GCASH FIELDS -->
+						<VerticalStackLayout x:Name="GCashFieldsPanel"
+                                             IsVisible="True" Spacing="14">
+
+							<!-- GCash Reference No. -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="🔢" FontSize="13"/>
+									<Label Text="GCash Reference No." FontSize="12"
+                                           FontAttributes="Bold" TextColor="#2D3E50"
+                                           VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,0"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="44">
+									<Entry x:Name="GCashRefEntry"
+                                           Placeholder="Enter GCash reference number"
+                                           PlaceholderColor="#BDBDBD" Keyboard="Numeric"
+                                           FontSize="13" TextColor="#2D3E50" VerticalOptions="Center"/>
+								</Frame>
+							</VerticalStackLayout>
+
+							<!-- GCash Receipt Image -->
+							<VerticalStackLayout Spacing="6">
+								<HorizontalStackLayout Spacing="6">
+									<Label Text="🖼️" FontSize="13"/>
+									<Label Text="GCash Receipt Image" FontSize="12"
+                                           FontAttributes="Bold" TextColor="#2D3E50"
+                                           VerticalOptions="Center"/>
+								</HorizontalStackLayout>
+								<Frame BorderColor="#E0E0E0" CornerRadius="8" Padding="12,12"
+                                       HasShadow="False" BackgroundColor="White" HeightRequest="140">
+									<Grid>
+										<VerticalStackLayout x:Name="ReceiptPlaceholder"
+                                                             HorizontalOptions="Center"
+                                                             VerticalOptions="Center" Spacing="6">
+											<Label Text="📎" FontSize="28" HorizontalOptions="Center"/>
+											<Label Text="Tap to upload receipt" FontSize="12"
+                                                   TextColor="#BDBDBD" HorizontalOptions="Center"/>
+										</VerticalStackLayout>
+										<Image x:Name="ReceiptImagePreview"
+                                               IsVisible="False" Aspect="AspectFit"/>
+										<Grid.GestureRecognizers>
+											<TapGestureRecognizer Tapped="OnUploadReceiptTapped"/>
+										</Grid.GestureRecognizers>
+									</Grid>
+								</Frame>
+							</VerticalStackLayout>
+
+						</VerticalStackLayout>
+
+					</VerticalStackLayout>
+				</Frame>
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<!-- BOTTOM BAR -->
+		<Grid Grid.Row="2" RowDefinitions="Auto,Auto"
+              BackgroundColor="White" Padding="24,12,24,16">
+			<Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+				<Label Grid.Column="0" Text="Sub Total" FontSize="12"
+                       TextColor="#7F8C8D" VerticalOptions="Center"/>
+				<Label Grid.Column="1" x:Name="SubTotalLabel" Text="₱0.00"
+                       FontSize="12" TextColor="#7F8C8D"
+                       HorizontalOptions="End" VerticalOptions="Center"/>
+			</Grid>
+			<Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="12">
+				<VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+					<Label Text="Total" FontSize="15" FontAttributes="Bold" TextColor="#2D3E50"/>
+					<Label x:Name="TotalLabel" Text="₱0.00"
+                           FontSize="26" FontAttributes="Bold" TextColor="#1A1A2E"/>
+				</VerticalStackLayout>
+				<Grid Grid.Column="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+					<Frame Grid.Column="0" BackgroundColor="White" CornerRadius="10"
+                           BorderColor="#E0E0E0" Padding="0" HasShadow="False" HeightRequest="48">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnOrderMoreClicked"/>
+						</Frame.GestureRecognizers>
+						<Label Text="Order More" FontSize="13" TextColor="#2D3E50"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+					</Frame>
+					<Frame Grid.Column="1" CornerRadius="10" HasShadow="False"
+                           BorderColor="Transparent" Padding="0" HeightRequest="48">
+						<Frame.Background>
+							<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+								<GradientStop Color="#00C853" Offset="0.0"/>
+								<GradientStop Color="#085E08" Offset="1.0"/>
+							</LinearGradientBrush>
+						</Frame.Background>
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnCompleteOrderTapped"/>
+						</Frame.GestureRecognizers>
+						<Label Text="Complete Order" FontSize="13" TextColor="White"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+					</Frame>
+				</Grid>
+			</Grid>
+		</Grid>
+
+	</Grid>
+</ContentPage>
